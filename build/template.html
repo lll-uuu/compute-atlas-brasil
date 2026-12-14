@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compute Atlas Brasil: Who builds Brazil's AI cloud?</title>
+<meta name="claude:search" content="A bilingual English and Portuguese interactive map of large AI data center projects in Brazil, showing who owns, finances and powers them. Click markers or the list to see capacity, investment, energy and sources. Dark violet observatory style with a bar chart comparing announced capacity to all of Brazil today. A research atlas or data observatory.">
+<meta name="description" content="An open, bilingual map of who owns, finances and powers Brazil's AI data center boom. Pilot dataset by Luiza Prado.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/800.css">
+<style>
+  :root {
+    --bg: #0a1450; --ink: #fff6ec; --mute: #c9c3ff; --line: rgba(255,246,236,.16);
+    --us: #ff3ea5; --br: #c6ff3d; --tbv: #7fe7ff; --cn: #ffb000; --hot: #ffb000;
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  * { box-sizing: border-box; min-width: 0; }
+  html { background: var(--bg); } body { margin: 0; background: transparent; color: var(--ink); }
+  body { font-family: "Space Mono", ui-monospace, monospace; font-size: 15px; line-height: 1.55; overflow-x: clip; }
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: linear-gradient(180deg, #0a1450 0%, #1b0b5e 55%, #0a1450 100%); }
+  .sky i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: drift 26s ease-in-out infinite alternate; }
+  .sky i:nth-child(1) { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: #ff3ea5; }
+  .sky i:nth-child(2) { width: 45vw; height: 45vw; right: -10vw; top: -8vw; background: #ff7a1a; animation-duration: 32s; }
+  .sky i:nth-child(3) { width: 40vw; height: 40vw; left: 30vw; top: 40vh; background: #18c6c0; opacity: .35; animation-duration: 38s; }
+  .sky i:nth-child(4) { width: 35vw; height: 35vw; right: 5vw; bottom: -12vw; background: #c6ff3d; opacity: .22; animation-duration: 44s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(6vw,4vh) scale(1.15); } }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--cn); }
+  a:hover { color: var(--cn); }
+  .wrap, .band { position: relative; z-index: 1; } .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 30px 0 8px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .kicker { font-size: 12px; color: var(--mute); }
+  .lang { display: flex; background: rgba(255,246,236,.1); }
+  .lang button { background: none; border: 0; color: var(--ink); font: inherit; font-size: 13px; padding: 10px 14px; cursor: pointer; }
+  .lang button.on { background: var(--br); color: #0a1450; font-weight: 700; }
+  h1 { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 96px); line-height: .95; margin: 26px 0 18px; letter-spacing: -.02em; }
+  h1 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: 0;
+    background: linear-gradient(90deg, #ffb000, #ff3ea5 55%, #c6ff3d); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+  .lede { max-width: 700px; font-size: 16.5px; color: #fff0e2; margin: 0 0 28px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 30px; }
+  .stat { padding: 18px 18px 16px; color: #0a1450; }
+  .stat:nth-child(1) { background: #fff6ec; } .stat:nth-child(2) { background: #ff3ea5; }
+  .stat:nth-child(3) { background: #ffb000; } .stat:nth-child(4) { background: #c6ff3d; }
+  .stat b { display: block; font-family: "Syne", sans-serif; font-weight: 800; font-size: 46px; line-height: 1; margin-bottom: 8px; }
+  .stat span { font-size: 13px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .mapbox, .panel, .chart { background: rgba(10,20,80,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .mapbox svg.main { display: block; width: 100%; height: auto; }
+  .under { display: grid; grid-template-columns: 46% 1fr; background: rgba(255,246,236,.05); }
+  .inset { position: relative; background: rgba(10,20,80,.5); }
+  .inset svg { display: block; width: 100%; height: auto; }
+  .inset .cap { position: absolute; top: 8px; left: 10px; font-size: 11px; color: var(--cn); font-weight: 700; }
+  .state { fill: rgba(255,246,236,.09); stroke: rgba(255,246,236,.32); stroke-width: .6; }
+  .ref { fill: var(--mute); font-size: 10px; opacity: .8; }
+  .mk { cursor: pointer; }
+  .mk .ring { fill: none; stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .mk .halo { opacity: 0; transition: opacity .15s; }
+  .mk:hover .halo, .mk.sel .halo { opacity: .9; }
+  .mk:focus { outline: none; } .mk:focus-visible .halo { opacity: .9; }
+  .mk text { font-size: 11px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #0a1450; stroke-width: 3px; pointer-events: none; }
+  .legend { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--ink); padding: 14px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  .legend i.q { background: none !important; border: 1px dashed var(--ink); }
+  .list { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; }
+  .list li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; padding: 9px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid rgba(255,246,236,.07); }
+  .list li:hover { background: rgba(255,246,236,.08); }
+  .list li.sel { background: #fff6ec; color: #0a1450; }
+  .list li.sel small { color: #0a1450; }
+  .list li i { width: 10px; height: 10px; border-radius: 50%; }
+  .list li small { color: var(--mute); font-size: 12px; }
+  .detail { padding: 18px 18px 20px; border-top: 3px solid var(--cn); }
+  .detail h3 { font-family: "Syne", sans-serif; font-weight: 800; font-size: 30px; line-height: 1.02; margin: 8px 0 4px; }
+  .detail .op { color: var(--mute); font-size: 13px; margin-bottom: 14px; }
+  .detail dl { display: grid; grid-template-columns: 112px 1fr; gap: 7px 12px; margin: 0; font-size: 13.5px; }
+  .detail dt { color: var(--mute); }
+  .detail dd { margin: 0; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; color: #0a1450; margin-right: 4px; }
+  .warn { color: var(--cn); }
+  section { margin: 70px 0; }
+  .band { --waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 10 C6 3 14 0 20 0 S34 3 40 10 S54 20 60 20 S74 17 80 10 L80 30 C74 37 66 40 60 40 S46 37 40 30 S26 20 20 20 S6 23 0 30 Z' fill='%230a1450'/%3E%3C/svg%3E"); position: relative; margin: 70px 0; padding: 44px 0; background-color: #fff6ec; color: #0a1450; overflow: hidden; }
+  .band::before { content: ""; position: absolute; inset: 0; background-image: var(--waves); background-size: 80px 40px; opacity: .1; }
+  .spot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+  .spot .kicker { color: #c4127a; font-weight: 700; }
+  .spot h2 { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.02; margin: 10px 0 18px; letter-spacing: -.015em; }
+  .spot h2 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: #ff3ea5; letter-spacing: 0; }
+  .spot p { margin: 0 0 14px; }
+  .spot a { color: #0a1450; border-bottom-color: #ff3ea5; }
+  .qs { background: #0a1450; color: #fff6ec; padding: 14px 16px; }
+  .chart { background: #0a1450; color: var(--ink); padding: 18px; }
+  .chart a { color: var(--ink); border-bottom-color: var(--cn); }
+  .chart h4 { margin: 0 0 4px; font-weight: 700; font-size: 14px; }
+  .chart .sub { color: var(--mute); font-size: 12px; margin-bottom: 12px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart .note { color: var(--mute); font-size: 12px; margin-top: 12px; }
+  .track h2 { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 46px); margin: 0 0 20px; letter-spacing: -.015em; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .card { padding: 18px; color: #0a1450; }
+  .card:nth-child(1) { background: #ff3ea5; } .card:nth-child(2) { background: #ffb000; } .card:nth-child(3) { background: #c6ff3d; }
+  .card:nth-child(4) { background: #7fe7ff; } .card:nth-child(5) { background: #fff6ec; }
+  .card b { display: block; font-family: "Syne", sans-serif; font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+  .card p { margin: 0; font-size: 14px; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; font-size: 14px; color: #fff0e2; }
+  .about h3 { font-family: "Syne", sans-serif; font-weight: 800; font-size: 26px; color: var(--ink); margin: 0 0 10px; }
+  .btn { display: inline-block; background: var(--br); color: #0a1450; font-weight: 700; padding: 11px 16px; margin: 6px 8px 0 0; font-size: 13px; border: 0; }
+  .btn:hover { background: #ffb000; color: #0a1450; }
+  footer { color: var(--mute); font-size: 12px; padding: 26px 0 40px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    .grid, .spot, .about { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="kicker" data-t="kicker"></div>
+      <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="pt">PT</button></div>
+    </div>
+    <h1 data-th="title"></h1>
+    <p class="lede" data-t="lede"></p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid">
+    <div class="mapbox">
+      <svg class="main" id="map" role="img" aria-label="Map of AI data center projects in Brazil"></svg>
+      <div class="under">
+        <div class="inset"><span class="cap" data-t="inset"></span><svg id="inset"></svg></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <ul class="list" id="list"></ul>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+
+</div>
+<div class="band"><div class="wrap">
+  <section class="spot" style="margin:0">
+    <div>
+      <div class="kicker" data-t="spotK"></div>
+      <h2 data-th="spotH"></h2>
+      <p data-t="spotP"></p>
+      <p class="qs" data-t="spotQ"></p>
+      <p style="font-size:13px" data-th="spotS"></p>
+    </div>
+    <div class="chart">
+      <h4 data-t="chH"></h4>
+      <div class="sub" data-t="chS"></div>
+      <svg id="bars"></svg>
+      <div class="note" data-th="chN"></div>
+    </div>
+  </section>
+</div></div>
+<div class="wrap">
+  <section class="track">
+    <h2 data-t="trH"></h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="about">
+    <div>
+      <h3 data-t="abH"></h3>
+      <p data-t="abP1"></p>
+      <p data-t="abP2"></p>
+      <a class="btn" href="data/projects.csv" download data-t="dl"></a>
+      <a class="btn" href="data/projects.json" download>JSON</a>
+    </div>
+    <div>
+      <h3 data-t="whoH"></h3>
+      <p data-th="whoP"></p>
+      <p data-t="whoP2"></p>
+    </div>
+  </section>
+
+  <footer data-th="foot"></footer>
+</div>
+
+<script>
+const GEO = /*__GEO__*/null;
+const DATA = /*__DATA__*/null;
+const BR_TODAY = 706;
+const SRC_TODAY = 'https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/082726-brazil-leads-latin-america-in-data-center-growth-on-renewable-energy';
+const REDATA_SRC = 'https://tiinside.com.br/15/09/2026/redata-sancionado-sem-vetos/';
+
+const T = {
+  en: {
+    kicker: 'Observatory · seed dataset v0.1 · December 2026',
+    title: 'Who builds Brazil’s <em>AI cloud?</em>',
+    lede: 'Brazil is becoming Latin America’s AI compute hub. This open map tracks who owns, finances and powers the data centers being built, starting with ten of the largest projects.',
+    s1: 'MW: every data center in Brazil today', s2: 'GW announced at full build by the 6 projects that disclose capacity',
+    s3: 'projects don’t disclose capacity', s4: 'Redata tax-break approvals made public',
+    inset: 'São Paulo corridor',
+    lgUS: 'US-controlled', lgBR: 'Brazilian-controlled', lgCN: 'Chinese anchor client', lgTBV: 'Owner to verify', lgQ: 'Capacity undisclosed', lgRing: 'Dashed ring: full planned build',
+    dOwner: 'Owner / capital', dPlace: 'Location', dCap: 'Capacity', dInv: 'Investment', dEnergy: 'Energy', dAI: 'AI link', dStatus: 'Status', dRedata: 'Redata', dSrc: 'Sources',
+    notPublic: 'Not public', approx: 'Location approximate',
+    st: { operating: 'Operating', expanding: 'Expanding', construction: 'Under construction', planned: 'Planned' },
+    spotK: 'Spotlight · Rio de Janeiro',
+    spotH: 'Up to 3.2 GW in the Olympic Park. More than <em>four times</em> every data center in Brazil today.',
+    spotP: 'Elea Data Centers is building Rio AI City, a district of data centers on land left by the 2016 Olympics in Barra da Tijuca. It starts with 1.5 GW of power and aims for 3.2 GW by 2032. US fund I Squared Capital put in US$550m in June 2026, City Hall has signed partnerships with Oracle and Nvidia, and Brazil’s largest utility is studying how to power it.',
+    spotQ: 'Who will rent this compute, and which models will it train or serve? How much grid and water will it draw from the city? Will it receive Redata tax breaks?',
+    spotS: 'Sources: <a href="https://teletime.com.br/08/06/2026/elea-data-centers-anuncia-aporte-de-us-550-milhoes-no-rio-ai-city/" target="_blank" rel="noopener">Teletime</a> · <a href="https://www.datacenterdynamics.com/en/news/rio-de-janeiro-city-hall-announces-partnerships-with-oracle-and-nvidia-for-ai-city/" target="_blank" rel="noopener">DCD</a> · <a href="https://www.bloomberg.com/news/articles/2025-12-04/goldman-backed-brazil-data-center-explores-power-supply-options" target="_blank" rel="noopener">Bloomberg</a>',
+    chH: 'Announced capacity vs. all of Brazil today', chS: 'Megawatts. Full planned build, as announced by each company.',
+    chN: 'Brazil today: 706 MW installed, Aug 2026 (<a href="' + SRC_TODAY + '" target="_blank" rel="noopener">JLL via S&P Global</a>). Rio AI City reports power capacity; others report IT capacity where they report at all. Making these figures comparable is part of the work.',
+    brToday: 'All of Brazil today',
+    trH: 'What the observatory will track',
+    cards: [['Ownership', 'Who owns and controls each site, traced through funds and holding companies.'], ['Capital', 'Which investors, banks and public lenders finance the buildout.'], ['Compute', 'Which companies rent the capacity, and which AI models run there.'], ['Resources', 'Energy contracts, grid connections, water use and land.'], ['Public money', 'Who receives Redata tax breaks, and on what terms.']],
+    abH: 'About this data', abP1: 'This is a seed dataset of ten projects, built from company announcements and trade press. Figures are what companies have announced, not verified measurements. Dashed markers sit at approximate locations where sites are undisclosed.',
+    abP2: 'Redata, Brazil’s new data center tax regime (Law 15,504/2026), requires approved companies to publish sustainability reports, but the approval rules are still pending. No approvals are public yet.',
+    dl: 'Download CSV',
+    whoH: 'Who is behind it', whoP: 'Research and code by <a href="https://www.luiza-prado.com" target="_blank" rel="noopener">Luiza Prado</a>, artist and researcher (PhD, Berlin University of the Arts), building on her data forensics in <a href="https://www.luiza-prado.com/cash-out" target="_blank" rel="noopener">Cash Out</a> and her research on cloud infrastructure at The Institute for Technology in the Public Interest.',
+    whoP2: 'This is the pilot for an open, bilingual observatory of AI infrastructure (compute, energy and capital) in Latin America. Corrections and leads are welcome.',
+    foot: 'Compute Atlas Brasil (working title) · v0.1, December 2026 · Data under CC BY 4.0 · <a href="https://www.luiza-prado.com" target="_blank" rel="noopener">luiza-prado.com</a>'
+  },
+  pt: {
+    kicker: 'Observatório · base inicial v0.1 · dezembro de 2026',
+    title: 'Quem constrói a <em>nuvem de IA</em> do Brasil?',
+    lede: 'O Brasil está se tornando o polo de computação para IA da América Latina. Este mapa aberto acompanha quem é dono, quem financia e quem fornece energia aos data centers em construção, começando por dez dos maiores projetos.',
+    s1: 'MW: todos os data centers do Brasil hoje', s2: 'GW anunciados na expansão total pelos 6 projetos que divulgam capacidade',
+    s3: 'projetos não divulgam a capacidade', s4: 'habilitações no Redata tornadas públicas',
+    inset: 'Eixo de São Paulo',
+    lgUS: 'Controle dos EUA', lgBR: 'Controle brasileiro', lgCN: 'Cliente âncora chinês', lgTBV: 'Dono a verificar', lgQ: 'Capacidade não divulgada', lgRing: 'Anel tracejado: expansão total planejada',
+    dOwner: 'Dono / capital', dPlace: 'Local', dCap: 'Capacidade', dInv: 'Investimento', dEnergy: 'Energia', dAI: 'Ligação com IA', dStatus: 'Situação', dRedata: 'Redata', dSrc: 'Fontes',
+    notPublic: 'Não público', approx: 'Local aproximado',
+    st: { operating: 'Em operação', expanding: 'Em expansão', construction: 'Em obras', planned: 'Planejado' },
+    spotK: 'Destaque · Rio de Janeiro',
+    spotH: 'Até 3,2 GW no Parque Olímpico. Mais de <em>quatro vezes</em> todos os data centers do Brasil hoje.',
+    spotP: 'A Elea Data Centers está construindo a Rio AI City, um bairro de data centers no terreno deixado pelos Jogos de 2016 na Barra da Tijuca. Começa com 1,5 GW de energia e mira 3,2 GW até 2032. O fundo americano I Squared Capital aportou US$ 550 milhões em junho de 2026, a Prefeitura firmou parcerias com Oracle e Nvidia, e a maior distribuidora do país estuda como abastecê-la.',
+    spotQ: 'Quem vai alugar essa capacidade, e quais modelos ela vai treinar ou servir? Quanta rede elétrica e água vai tirar da cidade? Vai receber incentivos do Redata?',
+    spotS: 'Fontes: <a href="https://teletime.com.br/08/06/2026/elea-data-centers-anuncia-aporte-de-us-550-milhoes-no-rio-ai-city/" target="_blank" rel="noopener">Teletime</a> · <a href="https://www.datacenterdynamics.com/en/news/rio-de-janeiro-city-hall-announces-partnerships-with-oracle-and-nvidia-for-ai-city/" target="_blank" rel="noopener">DCD</a> · <a href="https://www.bloomberg.com/news/articles/2025-12-04/goldman-backed-brazil-data-center-explores-power-supply-options" target="_blank" rel="noopener">Bloomberg</a>',
+    chH: 'Capacidade anunciada vs. todo o Brasil hoje', chS: 'Megawatts. Expansão total planejada, como anunciada por cada empresa.',
+    chN: 'Brasil hoje: 706 MW instalados, ago. 2026 (<a href="' + SRC_TODAY + '" target="_blank" rel="noopener">JLL via S&P Global</a>). A Rio AI City informa capacidade de energia; os demais informam capacidade de TI, quando informam. Tornar esses números comparáveis é parte do trabalho.',
+    brToday: 'Todo o Brasil hoje',
+    trH: 'O que o observatório vai acompanhar',
+    cards: [['Propriedade', 'Quem é dono e controla cada local, seguindo fundos e holdings.'], ['Capital', 'Quais investidores, bancos e financiadores públicos bancam a expansão.'], ['Computação', 'Quais empresas alugam a capacidade e quais modelos de IA rodam ali.'], ['Recursos', 'Contratos de energia, conexão à rede, uso de água e terra.'], ['Dinheiro público', 'Quem recebe os incentivos do Redata, e em que condições.']],
+    abH: 'Sobre os dados', abP1: 'Esta é uma base inicial de dez projetos, montada a partir de anúncios das empresas e da imprensa setorial. Os números são os anunciados pelas empresas, não medições verificadas. Marcadores tracejados ficam em locais aproximados quando o endereço não é divulgado.',
+    abP2: 'O Redata, novo regime tributário para data centers (Lei 15.504/2026), exige que as empresas habilitadas publiquem relatórios de sustentabilidade, mas as regras de habilitação ainda estão pendentes. Nenhuma habilitação é pública até agora.',
+    dl: 'Baixar CSV',
+    whoH: 'Quem está por trás', whoP: 'Pesquisa e código de <a href="https://www.luiza-prado.com" target="_blank" rel="noopener">Luiza Prado</a>, artista e pesquisadora (doutora pela Universidade das Artes de Berlim), a partir de sua investigação de dados em <a href="https://www.luiza-prado.com/cash-out" target="_blank" rel="noopener">Cash Out</a> e de sua pesquisa sobre infraestrutura de nuvem no The Institute for Technology in the Public Interest.',
+    whoP2: 'Este é o piloto de um observatório aberto e bilíngue da infraestrutura de IA (computação, energia e capital) na América Latina. Correções e pistas são bem-vindas.',
+    foot: 'Compute Atlas Brasil (título provisório) · v0.1, dezembro de 2026 · Dados sob CC BY 4.0 · <a href="https://www.luiza-prado.com" target="_blank" rel="noopener">luiza-prado.com</a>'
+  }
+};
+
+const COL = { US: 'var(--us)', BR: 'var(--br)', TBV: 'var(--tbv)' };
+const HEX = { US: '#ff3ea5', BR: '#c6ff3d', TBV: '#7fe7ff' };
+const NS = 'http://www.w3.org/2000/svg';
+let lang = (navigator.language || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+try { const s = localStorage.getItem('atlas-lang'); if (s) lang = s; } catch (e) {}
+const q = new URLSearchParams(location.search).get('lang'); if (q === 'pt' || q === 'en') lang = q;
+let sel = 'rio-ai-city';
+
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const rad = mw => mw ? 4 + Math.sqrt(mw) * 0.32 : 6.5;
+const fmt = n => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+
+function drawMap() {
+  const svg = document.getElementById('map');
+  svg.setAttribute('viewBox', `0 0 ${GEO.W} ${GEO.H}`);
+  const defs = el('defs', {}, svg);
+  const f = el('filter', { id: 'glow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 5 }, f);
+  const g = el('g', {}, svg);
+  GEO.statePaths.forEach(s => el('path', { d: s.d, class: 'state' }, g));
+  GEO.refCities.forEach(c => { el('circle', { cx: c.x, cy: c.y, r: 1.6, fill: '#c9c3ff', opacity: .7 }, g); const t = el('text', { x: c.x + 5, y: c.y + 3.5, class: 'ref' }, g); t.textContent = c.n; });
+  const [cx, cy, cw, ch] = GEO.cluster;
+  el('rect', { x: cx - 4, y: cy - 4, width: cw + 8, height: ch + 8, fill: 'rgba(255,176,0,.1)', stroke: '#ffb000', 'stroke-width': 1 }, g);
+  const insetSvg = document.getElementById('inset');
+  insetSvg.setAttribute('viewBox', `0 0 ${GEO.IW} ${GEO.IH}`);
+  const ig = el('g', {}, insetSvg);
+  GEO.insetPaths.forEach(d => el('path', { d, class: 'state' }, ig));
+  GEO.cities.forEach(c => { el('circle', { cx: c.x, cy: c.y, r: 2, fill: '#c9c3ff', opacity: .7 }, ig); const t = el('text', { x: c.x + 5, y: c.y - 5, class: 'ref', 'font-size': 11 }, ig); t.textContent = c.n; });
+  const order = [...DATA].sort((a, b) => (b.mwMax || 0) - (a.mwMax || 0));
+  for (const p of order) {
+    const pt = GEO.pts[p.id];
+    if (pt.inset) marker(ig, p, pt.inset, 0.75, true);
+    else marker(g, p, pt.main, 1, false);
+  }
+}
+
+function marker(parent, p, [x, y], k, inset) {
+  const g = el('g', { class: 'mk', 'data-id': p.id, tabindex: 0, role: 'button', 'aria-label': p.name }, parent);
+  const c = HEX[p.control];
+  const rMax = rad(p.mwMax) * k, rFirst = rad(p.mwFirst) * k;
+  el('circle', { cx: x, cy: y, r: Math.max(rMax, 8) + 6, fill: c, class: 'halo', filter: 'url(#glow)' }, g);
+  if (!p.mwMax) {
+    el('circle', { cx: x, cy: y, r: 6.5 * k + 1, fill: 'rgba(10,20,80,.9)', stroke: c, 'stroke-width': 1.4, 'stroke-dasharray': '2.5 2' }, g);
+    const t = el('text', { x, y: y + 3.5, 'text-anchor': 'middle', style: 'font-size:10px;fill:' + c }, g); t.textContent = '?';
+  } else {
+    if (rMax > rFirst + 1) el('circle', { cx: x, cy: y, r: rMax, class: 'ring', stroke: c }, g);
+    el('circle', { cx: x, cy: y, r: rFirst, class: 'core', fill: c, opacity: .85 }, g);
+  }
+  if (p.anchor === 'CN') el('circle', { cx: x, cy: y, r: 11 * k, fill: 'none', stroke: '#ffb000', 'stroke-width': 1.6 }, g);
+  if (p.approx && p.mwMax) el('circle', { cx: x, cy: y, r: rFirst + 2.5, fill: 'none', stroke: '#fff6ec', 'stroke-width': .8, 'stroke-dasharray': '2 2', opacity: .7 }, g);
+  const big = !inset;
+  if (big) {
+    const lx = p.id === 'scala-ai-city' ? x + rMax + 4 : x + Math.max(rMax, 10) + 4;
+    const t = el('text', { x: lx, y: y + 4 }, g); t.textContent = p.name;
+  }
+  g.addEventListener('click', () => select(p.id));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id); } });
+}
+
+function drawBars() {
+  const svg = document.getElementById('bars');
+  svg.innerHTML = '';
+  const rows = [{ name: T[lang].brToday, mw: BR_TODAY, c: '#fff6ec', today: true }]
+    .concat(DATA.filter(p => p.mwMax).sort((a, b) => b.mwMax - a.mwMax).map(p => ({ name: p.name, mw: p.mwMax, c: HEX[p.control], id: p.id })));
+  const W = 560, rowH = 34, L = 190, R = 60, H = rows.length * rowH + 6;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const max = Math.max(...rows.map(r => r.mw));
+  const sx = v => (W - L - R) * v / max;
+  el('line', { x1: L + sx(BR_TODAY), x2: L + sx(BR_TODAY), y1: 0, y2: H, stroke: '#fff6ec', 'stroke-dasharray': '3 3', opacity: .5 }, svg);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 6;
+    const t = el('text', { x: L - 10, y: y + 15, 'text-anchor': 'end', fill: '#fff6ec', 'font-size': 12.5, 'font-weight': r.id === 'rio-ai-city' || r.today ? 700 : 400 }, svg);
+    t.textContent = r.name;
+    el('rect', { x: L, y: y + 3, width: Math.max(sx(r.mw), 2), height: 16, fill: r.c, opacity: r.id === 'rio-ai-city' || r.today ? 1 : .8 }, svg);
+    const v = el('text', { x: L + Math.max(sx(r.mw), 2) + 6, y: y + 15, fill: '#c9c3ff', 'font-size': 12 }, svg);
+    v.textContent = fmt(r.mw);
+  });
+}
+
+function select(id) {
+  sel = id;
+  document.querySelectorAll('.mk').forEach(m => m.classList.toggle('sel', m.dataset.id === id));
+  document.querySelectorAll('#list li').forEach(li => li.classList.toggle('sel', li.dataset.id === id));
+  const p = DATA.find(d => d.id === id), L = T[lang];
+  const srcs = p.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ');
+  const tag = p.control === 'US' ? L.lgUS : p.control === 'BR' ? L.lgBR : L.lgTBV;
+  document.getElementById('detail').innerHTML = `
+    <span class="pill" style="background:${HEX[p.control]}">${tag}</span>
+    ${p.anchor === 'CN' ? `<span class="pill" style="background:#ffb000">${L.lgCN}</span>` : ''}
+    <h3>${p.name}</h3>
+    <div class="op">${p.operator}${p.approx ? ` · <span class="warn">${L.approx}</span>` : ''}</div>
+    <dl>
+      <dt>${L.dOwner}</dt><dd>${p.owner[lang]}</dd>
+      <dt>${L.dPlace}</dt><dd>${p.place[lang]}</dd>
+      <dt>${L.dCap}</dt><dd>${p.capacity[lang]}</dd>
+      <dt>${L.dInv}</dt><dd>${p.investment[lang]}</dd>
+      <dt>${L.dEnergy}</dt><dd>${p.energy[lang]}</dd>
+      <dt>${L.dAI}</dt><dd>${p.ai[lang]}</dd>
+      <dt>${L.dStatus}</dt><dd>${L.st[p.status]}</dd>
+      <dt>${L.dRedata}</dt><dd><a href="${REDATA_SRC}" target="_blank" rel="noopener" class="warn">${L.notPublic}</a></dd>
+      <dt>${L.dSrc}</dt><dd>${srcs}</dd>
+    </dl>`;
+}
+
+function render() {
+  const L = T[lang];
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-t]').forEach(n => n.textContent = L[n.dataset.t]);
+  document.querySelectorAll('[data-th]').forEach(n => n.innerHTML = L[n.dataset.th]);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  const disclosed = DATA.filter(p => p.mwMax);
+  const gw = disclosed.reduce((a, p) => a + p.mwMax, 0) / 1000;
+  const gwTxt = gw.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { maximumFractionDigits: 1 });
+  document.getElementById('stats').innerHTML = [
+    [fmt(BR_TODAY), L.s1], [gwTxt, L.s2.replace('6', disclosed.length)], [DATA.length - disclosed.length + ' / ' + DATA.length, L.s3], ['0 / ' + DATA.length, L.s4]
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  document.getElementById('legend').innerHTML =
+    `<span><i style="background:${HEX.US}"></i>${L.lgUS}</span><span><i style="background:${HEX.BR}"></i>${L.lgBR}</span><span><i style="background:${HEX.TBV}"></i>${L.lgTBV}</span>` +
+    `<span><i style="background:none;border:1.6px solid #ffb000"></i>${L.lgCN}</span><span><i class="q"></i>${L.lgQ}</span><span><i style="background:none;border:1.4px dashed #fff6ec"></i>${L.lgRing}</span>`;
+  document.getElementById('list').innerHTML = DATA.map(p =>
+    `<li data-id="${p.id}"><i style="background:${HEX[p.control]}"></i><span>${p.name}</span><small>${p.mwMax ? fmt(p.mwMax) + ' MW' : '?'}</small></li>`).join('');
+  document.querySelectorAll('#list li').forEach(li => li.addEventListener('click', () => select(li.dataset.id)));
+  document.getElementById('cards').innerHTML = L.cards.map(([h, p]) => `<div class="card"><b>${h}</b><p>${p}</p></div>`).join('');
+  drawBars();
+  select(sel);
+}
+
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; try { localStorage.setItem('atlas-lang', lang); } catch (e) {} render(); }));
+drawMap();
+render();
+</script>
+</body>
+</html>

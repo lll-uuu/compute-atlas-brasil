@@ -1,0 +1,196 @@
+[
+  {
+    "id": "rio-ai-city",
+    "name": "Rio AI City",
+    "operator": "Elea Data Centers",
+    "control": "BR",
+    "owner": {"en": "Elea (Brazilian operator); US$550m from I Squared Capital (US)", "pt": "Elea (operadora brasileira); US$ 550 mi do fundo I Squared Capital (EUA)"},
+    "place": {"en": "Olympic Park, Barra da Tijuca, Rio de Janeiro (RJ)", "pt": "Parque Olímpico, Barra da Tijuca, Rio de Janeiro (RJ)"},
+    "lat": -22.977, "lon": -43.395, "approx": false,
+    "mwFirst": 1500, "mwMax": 3200,
+    "capacity": {"en": "1.5 GW at launch; up to 3.2 GW by 2032 (power capacity)", "pt": "1,5 GW no início; até 3,2 GW até 2032 (capacidade de energia)"},
+    "investment": {"en": "US$550m (first stage); project valued around US$50bn", "pt": "US$ 550 mi (primeira etapa); projeto estimado em cerca de US$ 50 bi"},
+    "energy": {"en": "1.5 GW renewable under an MoU with Tapestry; Brazil's largest utility studying supply", "pt": "1,5 GW renovável por MoU com a Tapestry; maior distribuidora do país estuda o fornecimento"},
+    "status": "construction",
+    "ai": {"en": "Oracle and Nvidia partnerships with Rio City Hall; RJO1 operating, RJO2 (~80 MW) being built", "pt": "Parcerias da Prefeitura com Oracle e Nvidia; RJO1 em operação, RJO2 (~80 MW) em obras"},
+    "sources": [
+      {"label": "Teletime", "url": "https://teletime.com.br/08/06/2026/elea-data-centers-anuncia-aporte-de-us-550-milhoes-no-rio-ai-city/"},
+      {"label": "DCD", "url": "https://www.datacenterdynamics.com/en/news/rio-de-janeiro-city-hall-announces-partnerships-with-oracle-and-nvidia-for-ai-city/"},
+      {"label": "Convergência Digital", "url": "https://convergenciadigital.com.br/governo/elea-assina-com-tapestry-para-assegurar-capacidade-energetica-de-15-gw-da-rio-ai-city/"},
+      {"label": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2025-12-04/goldman-backed-brazil-data-center-explores-power-supply-options"}
+    ]
+  },
+  {
+    "id": "scala-ai-city",
+    "name": "Scala AI City",
+    "operator": "Scala Data Centers",
+    "control": "US",
+    "owner": {"en": "DigitalBridge (US)", "pt": "DigitalBridge (EUA)"},
+    "place": {"en": "Eldorado do Sul (RS)", "pt": "Eldorado do Sul (RS)"},
+    "lat": -30.08, "lon": -51.62, "approx": false,
+    "mwFirst": 54, "mwMax": 4750,
+    "capacity": {"en": "54 MW in phase 1; up to 4.75 GW at full build", "pt": "54 MW na fase 1; até 4,75 GW no total"},
+    "investment": {"en": "R$3bn in phase 1; up to US$50bn", "pt": "R$ 3 bi na fase 1; até US$ 50 bi"},
+    "energy": {"en": "New wind farms expected, per the state government", "pt": "Novos parques eólicos previstos, segundo o governo estadual"},
+    "status": "planned",
+    "ai": {"en": "AI campus announced five months after the 2024 floods devastated the town", "pt": "Campus de IA anunciado cinco meses após a enchente de 2024 devastar a cidade"},
+    "sources": [
+      {"label": "BNamericas", "url": "https://bnamericas.com/en/features/scala-unveils-us50bn-datacenter-complex-project"},
+      {"label": "The Intercept / Pulitzer Center", "url": "https://pulitzercenter.org/pt-br/node/34958"}
+    ]
+  },
+  {
+    "id": "pecem",
+    "name": "DC Pecém (TikTok)",
+    "operator": "Omnia + Casa dos Ventos",
+    "control": "BR",
+    "anchor": "CN",
+    "owner": {"en": "Omnia: Pátria Investimentos (BR); anchor client TikTok / ByteDance (CN)", "pt": "Omnia: Pátria Investimentos (BR); cliente âncora TikTok / ByteDance (China)"},
+    "place": {"en": "Pecém export processing zone, Caucaia (CE)", "pt": "ZPE do Pecém, Caucaia (CE)"},
+    "lat": -3.56, "lon": -38.84, "approx": false,
+    "mwFirst": null, "mwMax": null,
+    "capacity": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "investment": {"en": "Over R$200bn (TikTok); ~R$3.5bn in dedicated wind farms", "pt": "Mais de R$ 200 bi (TikTok); ~R$ 3,5 bi em parques eólicos dedicados"},
+    "energy": {"en": "New wind farms built for the project by Casa dos Ventos", "pt": "Parques eólicos novos, construídos para o projeto pela Casa dos Ventos"},
+    "status": "construction",
+    "ai": {"en": "TikTok's first data center in Latin America; operations expected 2027", "pt": "Primeiro data center do TikTok na América Latina; operação prevista para 2027"},
+    "sources": [
+      {"label": "DCD", "url": "https://www.datacenterdynamics.com/br/not%C3%ADcias/tiktok-confirma-o-investimento-de-r-200-bilh%C3%B5es-em-data-center-no-complexo-do-pec%C3%A9m/"},
+      {"label": "DCD (Omnia)", "url": "https://www.datacenterdynamics.com/br/not%C3%ADcias/omnia-apoiada-pelo-p%C3%A1tria-junta-se-ao-projeto-de-data-center-do-tiktok-de-us-9-bilh%C3%B5es-no-brasil/"},
+      {"label": "TikTok Newsroom", "url": "https://newsroom.tiktok.com/tiktok-anuncia-seu-primeiro-data-center-na-america-latina-com-investimento-superior-a-200-billhoes?lang=pt-BR"}
+    ]
+  },
+  {
+    "id": "aurea",
+    "name": "Aurea Finvest São Paulo",
+    "operator": "Aurea Finvest",
+    "control": "TBV",
+    "owner": {"en": "To verify", "pt": "A verificar"},
+    "place": {"en": "São Paulo (SP), exact site to verify", "pt": "São Paulo (SP), local exato a verificar"},
+    "lat": -23.55, "lon": -46.63, "approx": true,
+    "mwFirst": 800, "mwMax": 800,
+    "capacity": {"en": "800 MW (planned)", "pt": "800 MW (planejado)"},
+    "investment": {"en": "Not disclosed", "pt": "Não divulgado"},
+    "energy": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "status": "planned",
+    "ai": {"en": "To verify", "pt": "A verificar"},
+    "sources": [
+      {"label": "DCD (headline, Jan 2025)", "url": "https://www.datacenterdynamics.com/en/tags/sumare/"}
+    ]
+  },
+  {
+    "id": "tambore",
+    "name": "Tamboré Campus",
+    "operator": "Scala Data Centers",
+    "control": "US",
+    "owner": {"en": "DigitalBridge (US)", "pt": "DigitalBridge (EUA)"},
+    "place": {"en": "Barueri (SP)", "pt": "Barueri (SP)"},
+    "lat": -23.50, "lon": -46.84, "approx": false,
+    "mwFirst": 120, "mwMax": 600,
+    "capacity": {"en": "120+ MW active; 600 MW at full build", "pt": "120+ MW ativos; 600 MW no total"},
+    "investment": {"en": "Over R$10bn invested", "pt": "Mais de R$ 10 bi investidos"},
+    "energy": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "status": "expanding",
+    "ai": {"en": "Hosts Cerebras AI inference; US and Chinese cloud clients", "pt": "Abriga inferência de IA da Cerebras; clientes de nuvem dos EUA e da China"},
+    "sources": [
+      {"label": "DCD", "url": "https://www.datacenterdynamics.com/en/news/scala-launches-second-phase-of-data-center-campus-in-sao-paulo-brazil"},
+      {"label": "Simpson Thacher", "url": "https://www.stblaw.com/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil/"},
+      {"label": "BNamericas", "url": "https://bnamericas.com/en/news/scala-opens-us11bn-expansion-of-sao-paulo-datacenter-campus"}
+    ]
+  },
+  {
+    "id": "ascenty",
+    "name": "Ascenty AI expansion",
+    "operator": "Ascenty",
+    "control": "US",
+    "owner": {"en": "Digital Realty (US); other stakeholders to verify", "pt": "Digital Realty (EUA); outros sócios a verificar"},
+    "place": {"en": "Sumaré and Vinhedo (SP)", "pt": "Sumaré e Vinhedo (SP)"},
+    "lat": -22.82, "lon": -47.27, "approx": false,
+    "mwFirst": 150, "mwMax": 150,
+    "capacity": {"en": "150 MW contracted", "pt": "150 MW contratados"},
+    "investment": {"en": "US$1.2bn", "pt": "US$ 1,2 bi"},
+    "energy": {"en": "110 MW renewable supply deal with Casa dos Ventos", "pt": "Contrato de 110 MW renováveis com a Casa dos Ventos"},
+    "status": "construction",
+    "ai": {"en": "Sumaré site designed for AI, with liquid cooling", "pt": "Unidade de Sumaré projetada para IA, com refrigeração líquida"},
+    "sources": [
+      {"label": "DCD", "url": "https://datacenterdynamics.com/en/news/ascenty-announces-12-billion-investment-in-ai-with-a-record-150-mw/"},
+      {"label": "TI Inside", "url": "https://tiinside.com.br/en/05/10/2026/ascenty-ve-redata-como-catalisador-para-nova-geracao-de-data-centers-no-brasil/"},
+      {"label": "Data Center Knowledge", "url": "https://www.datacenterknowledge.com/next-gen-data-centers/digital-realty-buying-brazilian-data-center-firm-ascenty-for-1-8b"}
+    ]
+  },
+  {
+    "id": "odata",
+    "name": "ODATA SP04",
+    "operator": "ODATA",
+    "control": "US",
+    "owner": {"en": "Aligned Data Centers (US)", "pt": "Aligned Data Centers (EUA)"},
+    "place": {"en": "Osasco (SP)", "pt": "Osasco (SP)"},
+    "lat": -23.53, "lon": -46.79, "approx": false,
+    "mwFirst": 48, "mwMax": 48,
+    "capacity": {"en": "48 MW", "pt": "48 MW"},
+    "investment": {"en": "Not disclosed", "pt": "Não divulgado"},
+    "energy": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "status": "operating",
+    "ai": {"en": "Built for hyperscale clients", "pt": "Feito para clientes de hiperescala"},
+    "sources": [
+      {"label": "BNamericas", "url": "https://bnamericas.com/en/features/odata-expands-brazil-footprint-with-launch-of-new-sao-paulo-datacenter"},
+      {"label": "mlq.ai", "url": "https://mlq.ai/data-centers/brazil/"}
+    ]
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft Azure expansion",
+    "operator": "Microsoft",
+    "control": "US",
+    "owner": {"en": "Microsoft (US)", "pt": "Microsoft (EUA)"},
+    "place": {"en": "Several campuses in São Paulo state, incl. Sumaré / Hortolândia", "pt": "Vários campi no estado de SP, incl. Sumaré / Hortolândia"},
+    "lat": -22.86, "lon": -47.21, "approx": true,
+    "mwFirst": null, "mwMax": null,
+    "capacity": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "investment": {"en": "R$14.7bn over 3 years (announced Sep 2024)", "pt": "R$ 14,7 bi em 3 anos (anunciado em set. 2024)"},
+    "energy": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "status": "expanding",
+    "ai": {"en": "Azure cloud and AI infrastructure", "pt": "Infraestrutura de nuvem e IA do Azure"},
+    "sources": [
+      {"label": "DCD", "url": "https://datacenterdynamics.com/en/news/microsoft-to-invest-27bn-in-cloud-and-ai-infrastructure-in-brazil"},
+      {"label": "Industrial Info", "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/brasil-consolida-su-posicin-como-hub-digital-con-una-expansin-acelerada-de-centros-de-datos-hasta-20--353206"}
+    ]
+  },
+  {
+    "id": "aws",
+    "name": "AWS São Paulo region",
+    "operator": "Amazon Web Services",
+    "control": "US",
+    "owner": {"en": "Amazon (US)", "pt": "Amazon (EUA)"},
+    "place": {"en": "São Paulo state; sites not disclosed", "pt": "Estado de SP; locais não divulgados"},
+    "lat": -23.62, "lon": -46.72, "approx": true,
+    "mwFirst": null, "mwMax": null,
+    "capacity": {"en": "Not disclosed (3 availability zones)", "pt": "Não divulgada (3 zonas de disponibilidade)"},
+    "investment": {"en": "R$10.1bn through 2034", "pt": "R$ 10,1 bi até 2034"},
+    "energy": {"en": "122 MW solar + 49.5 MW wind in Rio Grande do Norte", "pt": "122 MW solar + 49,5 MW eólica no Rio Grande do Norte"},
+    "status": "expanding",
+    "ai": {"en": "Generative AI demand cited", "pt": "Demanda de IA generativa citada"},
+    "sources": [
+      {"label": "DCD", "url": "https://datacenterdynamics.com/en/news/aws-to-invest-18bn-on-expanding-brazilian-data-center-operations"},
+      {"label": "Mobile Time", "url": "https://www.mobiletime.com.br/noticias/11/09/2024/aws/"}
+    ]
+  },
+  {
+    "id": "cloudhq",
+    "name": "CloudHQ Paulínia",
+    "operator": "CloudHQ",
+    "control": "US",
+    "owner": {"en": "CloudHQ (US)", "pt": "CloudHQ (EUA)"},
+    "place": {"en": "Paulínia (SP)", "pt": "Paulínia (SP)"},
+    "lat": -22.76, "lon": -47.15, "approx": false,
+    "mwFirst": null, "mwMax": null,
+    "capacity": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "investment": {"en": "Not disclosed", "pt": "Não divulgado"},
+    "energy": {"en": "Not disclosed", "pt": "Não divulgada"},
+    "status": "expanding",
+    "ai": {"en": "To verify", "pt": "A verificar"},
+    "sources": [
+      {"label": "Industrial Info", "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/brasil-consolida-su-posicin-como-hub-digital-con-una-expansin-acelerada-de-centros-de-datos-hasta-20--353206"}
+    ]
+  }
+]
