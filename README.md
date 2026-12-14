@@ -39,7 +39,7 @@ node build.js
 
 Research and code: [Luiza Prado](https://www.luiza-prado.com). Builds on the data forensics of [Cash Out](https://github.com/lll-uuu/cash-out) and research on cloud infrastructure at The Institute for Technology in the Public Interest.
 
-Map boundaries: Highcharts Map Collection. Fonts: Instrument Serif and Ubuntu Mono.
+Map boundaries: Highcharts Map Collection. Fonts: Syne, Instrument Serif and Space Mono.
 
 ## License
 
